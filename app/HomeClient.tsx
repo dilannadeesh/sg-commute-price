@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
+import FlexarPromoPopup from "@/components/FlexarPromoPopup";
 import DealCard from "@/components/DealCard";
 import AirlineDealCard from "@/components/AirlineDealCard";
 import type { Deal, AirlineDeal } from "@/lib/types";
@@ -53,6 +54,7 @@ export default function HomePage({ lifestyle, previews }: { lifestyle?: React.Re
   return (
     <div className="cpc-app">
       <NavBar />
+      <FlexarPromoPopup />
 
       {/* Hero */}
       <div className="home-hero">
