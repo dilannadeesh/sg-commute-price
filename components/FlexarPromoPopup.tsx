@@ -60,7 +60,9 @@ export default function FlexarPromoPopup() {
           ×
         </button>
 
-        <div className="promo-body">
+        <div className="promo-scroll">
+         <div className="promo-body">
+          <div className="promo-text">
           <h2 id="promo-title" className="promo-title">
             🚗 Singapore drivers, how about unlocking up to $265 in driving rewards this December? 🎁🇸🇬
           </h2>
@@ -96,7 +98,9 @@ export default function FlexarPromoPopup() {
               🤖 Android – Google Play
             </a>
           </div>
+          </div>
 
+          <div className="promo-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/promos/flexar-december-265.webp"
@@ -106,6 +110,8 @@ export default function FlexarPromoPopup() {
             className="promo-image"
             loading="eager"
           />
+          </div>
+         </div>
         </div>
       </div>
     </div>
