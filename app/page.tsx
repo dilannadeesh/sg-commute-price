@@ -38,13 +38,17 @@ const webAppJsonLd = {
   ],
 };
 
+// Keep long-expired posts off the home page when a source channel goes quiet.
+const MAX_DEAL_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+const isRecent = (date: string) => Date.now() - new Date(date).getTime() <= MAX_DEAL_AGE_MS;
+
 export default async function HomePage() {
   const [food, supermarket, electronics, airline] = await Promise.all([
     getFoodDeals(), getSupermarketDeals(), getElectronicsDeals(), getAirlineDeals(),
   ]);
   const previews = {
     food: food.deals.slice(0, 3),
-    supermarket: supermarket.deals.slice(0, 3),
+    supermarket: supermarket.deals.filter(d => isRecent(d.date)).slice(0, 3),
     electronics: electronics.deals.slice(0, 3),
     airline: airline.deals.slice(0, 3),
   };

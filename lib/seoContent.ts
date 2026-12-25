@@ -21,7 +21,6 @@ export const SEO_CONTENT: Record<SeoPageKey, SeoContent> = {
     ],
     related: [
       { href: "/food-deals", label: "Food deals today" },
-      { href: "/black-friday-deals-singapore", label: "Black Friday deals 2026" },
       { href: "/supermarket-deals", label: "Supermarket promotions" },
       { href: "/malls", label: "Shopping malls by region" },
       { href: "/hotels", label: "Hotels by price" },
