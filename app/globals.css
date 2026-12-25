@@ -2225,7 +2225,7 @@ body {
 .hot-rank {
   position: absolute; top: 10px; left: 10px; z-index: 2; width: 28px; height: 28px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font: 800 15px/1 var(--font-sans); color: var(--color-ink); background: #fff;
+  font: 800 15px/1 var(--font-sans); color: var(--color-ink); background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.25);
 }
 .hot-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .hot-body { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; flex: 1; }

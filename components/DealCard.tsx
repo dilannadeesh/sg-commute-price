@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Deal } from "@/lib/types";
-import { dealImageCandidates, type DealCategory } from "@/lib/dealImages";
+import { dealIcon, dealImageCandidates, weeklyImageCandidates, type DealCategory } from "@/lib/dealImages";
 
 // Maps deal tags → Wikipedia topic slug (reuses /api/destination-image proxy)
 const TAG_TOPIC: Record<string, string> = {
@@ -145,7 +145,8 @@ export default function DealCard({ deal, category }: Props) {
   //   3. a relevant topic photo from the deal's tags/text (e.g. iPhone, TV, beer)
   //   4. the section photo (supermarket, consumer electronics, food…)
   //   5. gradient + emoji placeholder (always works, no network)
-  const candidates = Array.from(new Set(
+  const icon = deal.weekly && category ? dealIcon(category, deal.text) : getEmoji(deal.tags);
+  const candidates = deal.weekly && category ? weeklyImageCandidates(category, deal.tags, deal.text) : Array.from(new Set(
     [deal.imageUrl, getFallbackImageUrl(deal.tags), ...dealImageCandidates(category, deal.tags, deal.text ?? deal.excerpt)]
       .filter((u): u is string => !!u),
   ));
@@ -172,14 +173,14 @@ export default function DealCard({ deal, category }: Props) {
         {/* Always render the emoji placeholder underneath — visible if image fails or before it loads */}
         {(!imgSrc || allFailed) ? (
           <div className="deal-card-img-placeholder" style={{ background: gradient }}>
-            <span className="deal-card-emoji">{getEmoji(deal.tags)}</span>
+            <span className="deal-card-emoji">{icon}</span>
           </div>
         ) : (
           <>
             {/* Show gradient behind image while it's loading */}
             {!imgLoaded && (
               <div className="deal-card-img-placeholder" style={{ background: gradient }}>
-                <span className="deal-card-emoji">{getEmoji(deal.tags)}</span>
+                <span className="deal-card-emoji">{icon}</span>
               </div>
             )}
             {/* eslint-disable-next-line @next/next/no-img-element */}

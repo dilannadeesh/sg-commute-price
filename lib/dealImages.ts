@@ -6,7 +6,6 @@ export type DealCategory = "food" | "supermarket" | "electronics" | "weekend" | 
 type Rule = [RegExp, string];
 
 const ELECTRONICS: Rule[] = [
-  [/rice cooker/i, "rice-cooker"], [/shaver/i, "electric-shaver"],
   [/\bps5\b|playstation/i, "playstation-5"],
   [/nintendo|\bswitch\b/i, "nintendo-switch"],
   [/xbox|gaming console|\bconsole\b/i, "game-console"],
@@ -51,6 +50,7 @@ const SUPERMARKET: Rule[] = [
 ];
 
 const FOOD: Rule[] = [
+  [/karaage/i, "karaage"],
   [/omakase/i, "sushi"], [/milkshake/i, "milkshake"], [/#buffet/i, "buffet"],
   [/burger/i, "burger"], [/pizza/i, "pizza"], [/ramen/i, "ramen"], [/sushi/i, "sushi"],
   [/dim ?sum/i, "dim-sum"], [/bubble ?tea|boba|milk tea|#bubbletea/i, "bubbletea"],
@@ -104,6 +104,26 @@ export function dealImageCandidates(category: DealCategory | undefined, tags: st
   }
   if (category) out.push(imageFor(CATEGORY_DEFAULT[category]));
   return out;
+}
+
+// Stock photos that show one brand's product must not illustrate another brand's deal
+// (e.g. a Henry vacuum on a Dyson offer), so weekly electronics deals only use these.
+const SAFE_ELECTRONICS = new Set(["playstation-5", "nintendo-switch", "iphone", "macbook", "ipad", "samsung-galaxy", "television", "laptop"]);
+
+/** Photos for a weekly deal; an empty list means "show the icon from dealIcon instead". */
+export function weeklyImageCandidates(category: DealCategory, tags: string[], text: string): string[] {
+  const urls = dealImageCandidates(category, tags, text);
+  return category === "electronics" ? urls.filter(u => SAFE_ELECTRONICS.has(u.split("/").pop() ?? "")) : urls;
+}
+
+const ICONS: [RegExp, string][] = [
+  [/vacuum/i, "🧹"], [/shaver/i, "🪒"], [/rice cooker/i, "🍚"], [/headphone|earbud|buds/i, "🎧"], [/speaker|soundbar/i, "🔊"],
+  [/camera/i, "📷"], [/watch/i, "⌚"], [/laptop|notebook/i, "💻"], [/\btv\b/i, "📺"], [/fridge|washer|dryer|aircon|appliance/i, "🏠"],
+];
+const CATEGORY_ICON: Record<DealCategory, string> = { food: "🍽️", supermarket: "🛒", electronics: "📱", ride: "🚕", weekend: "🎉" };
+
+export function dealIcon(category: DealCategory, text: string): string {
+  return ICONS.find(([re]) => category === "electronics" && re.test(text))?.[1] ?? CATEGORY_ICON[category];
 }
 
 /** Airline deals: destination → the airline's aircraft → Changi Airport. */

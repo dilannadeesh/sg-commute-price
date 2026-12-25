@@ -2,20 +2,18 @@
 
 import { useState } from "react";
 import { validityLabel } from "@/components/DealCard";
-import { dealImageCandidates } from "@/lib/dealImages";
+import { dealIcon, weeklyImageCandidates } from "@/lib/dealImages";
 import type { HotDeal } from "@/lib/weeklyDeals";
-
-const EMOJI: Record<HotDeal["category"], string> = { food: "🍽️", supermarket: "🛒", electronics: "📱", ride: "🚕", weekend: "🎉" };
 
 function HotCard({ deal, rank }: { deal: HotDeal; rank: number }) {
   const w = deal.weekly!;
-  const images = dealImageCandidates(deal.category, deal.tags, deal.text);
+  const images = weeklyImageCandidates(deal.category, deal.tags, deal.text);
   const [idx, setIdx] = useState(0);
   return (
     <li className="hot-item">
       <a href={deal.moreInfoUrl} target="_blank" rel="noopener noreferrer" className="hot-card">
         <span className="hot-img">
-          <span className="hot-emoji" aria-hidden>{EMOJI[deal.category]}</span>
+          <span className="hot-emoji" aria-hidden>{dealIcon(deal.category, deal.text)}</span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {images[idx] && <img key={images[idx]} src={images[idx]} alt="" decoding="async"
             // An image that failed before hydration never fires onError, so check it on mount.
