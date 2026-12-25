@@ -132,6 +132,28 @@ export default function HomePage({ lifestyle, previews }: { lifestyle?: React.Re
         </div>
       </div>
 
+      {/* Featured video */}
+      <section className="home-section home-section-alt" id="singapore-2027">
+        <div className="home-section-inner">
+          <div className="home-section-header">
+            <div className="home-section-title">
+              <span className="home-section-emoji" aria-hidden>🇸🇬</span>
+              <h2 className="home-section-heading">What Changes in Singapore in 2027</h2>
+            </div>
+          </div>
+          <div className="home-video">
+            <iframe
+              src="https://www.youtube.com/embed/oHVl2sBjy_I?si=OL9CyfT7Ka2F9PGU"
+              title="What Changes in Singapore in 2027 (YouTube video)"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Food Deals section */}
       <section className="home-section">
         <div className="home-section-inner">
