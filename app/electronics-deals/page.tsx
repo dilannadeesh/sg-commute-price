@@ -4,8 +4,8 @@ import SeoBlock from "@/components/seo/SeoBlock";
 import { getElectronicsDeals } from "@/lib/dealsData";
 
 // Deals are rendered on the server so search engines see them in the HTML.
-// Refreshed nightly by the /api/*/refresh cron (cache tag) and at most every 24h.
-export const revalidate = 86400;
+// Telegram posts refresh nightly (cache tag); the page re-renders hourly so ended weekly deals drop off.
+export const revalidate = 3600;
 
 // An empty deal page is thin content — keep it out of Google's index until deals return.
 export async function generateMetadata(): Promise<Metadata> {

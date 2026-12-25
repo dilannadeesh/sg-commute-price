@@ -92,6 +92,11 @@ const ALIASES: Record<string, string> = {
   "washing-machine":  "Washing machine",
   "smartwatch":       "Smartwatch",
   "computer-monitor": "Computer monitor",
+  "rice-cooker":      "Rice cooker",
+  "electric-shaver":  "Electric shaver",
+  // Rides
+  "carsharing":       "Carsharing",
+  "ridesharing":      "Taxis of Singapore",
   // Weekend activity categories
   "art-gallery":      "Art museum",
   "nature-walk":      "Nature trail",

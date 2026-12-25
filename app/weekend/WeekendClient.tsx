@@ -62,14 +62,13 @@ export default function WeekendPage({ initial }: { initial?: DealsPayload<Deal> 
 
       <div className="deals-page">
         <header className="deals-hero">
-          <div className="cpc-hero-eyebrow">Updated daily · sourced from @sgweekend</div>
+          <div className="cpc-hero-eyebrow">Updated weekly · Singapore events and things to do</div>
           <h1 className="cpc-hero-title" style={{ fontSize: 32 }}>
             Singapore Weekend Activities
           </h1>
           <p className="cpc-hero-sub" style={{ maxWidth: 540, margin: "8px auto 0" }}>
             The best things to do in Singapore this weekend — outdoor adventures,
-            family events, arts & culture, sports and deals. Only posts tagged
-            <strong> #deals</strong> with a direct link.
+            family events, arts & culture, sports and special events, each with a direct link.
           </p>
 
           {/* Search */}

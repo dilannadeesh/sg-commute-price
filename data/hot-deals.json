@@ -1,0 +1,43 @@
+{
+  "updatedAt": "2026-12-25T08:08:33.163Z",
+  "basedOnRun": "2026-12-25T08:04:18.525Z",
+  "picks": [
+    {
+      "id": "we440064cef",
+      "why": "$300 off, online until 3 January"
+    },
+    {
+      "id": "w554a102bd7",
+      "why": "Half the usual $120++, with no bank card named"
+    },
+    {
+      "id": "w943237a722",
+      "why": "65% off, the biggest price cut we found this week"
+    },
+    {
+      "id": "w07b8eb8f56",
+      "why": "63% off, this weekend only"
+    },
+    {
+      "id": "w65d0ffc076",
+      "why": "Two bowls for $9.90 at every outlet"
+    }
+  ],
+  "reserves": [
+    {
+      "id": "wb185eed7e8"
+    },
+    {
+      "id": "we8985a31e7"
+    },
+    {
+      "id": "we952399004"
+    },
+    {
+      "id": "wecf37f4e2f"
+    },
+    {
+      "id": "wf50531f943"
+    }
+  ]
+}

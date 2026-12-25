@@ -1,11 +1,12 @@
 // Picks a relevant photo topic for a deal from its tags and text, most specific first.
 // Topics resolve to Wikipedia / Wikimedia Commons photos via /api/destination-image/[topic].
 
-export type DealCategory = "food" | "supermarket" | "electronics" | "weekend";
+export type DealCategory = "food" | "supermarket" | "electronics" | "weekend" | "ride";
 
 type Rule = [RegExp, string];
 
 const ELECTRONICS: Rule[] = [
+  [/rice cooker/i, "rice-cooker"], [/shaver/i, "electric-shaver"],
   [/\bps5\b|playstation/i, "playstation-5"],
   [/nintendo|\bswitch\b/i, "nintendo-switch"],
   [/xbox|gaming console|\bconsole\b/i, "game-console"],
@@ -29,6 +30,7 @@ const ELECTRONICS: Rule[] = [
 ];
 
 const SUPERMARKET: Rule[] = [
+  [/grape/i, "grape"], [/prawn/i, "prawn"],
   [/sashimi|sushi/i, "sashimi"],
   [/instant ?noodle|nissin|maggi|#instantnoodles/i, "instant-noodles"],
   [/beer|tiger|heineken|carlsberg/i, "beer"],
@@ -49,6 +51,7 @@ const SUPERMARKET: Rule[] = [
 ];
 
 const FOOD: Rule[] = [
+  [/omakase/i, "sushi"], [/milkshake/i, "milkshake"], [/#buffet/i, "buffet"],
   [/burger/i, "burger"], [/pizza/i, "pizza"], [/ramen/i, "ramen"], [/sushi/i, "sushi"],
   [/dim ?sum/i, "dim-sum"], [/bubble ?tea|boba|milk tea|#bubbletea/i, "bubbletea"],
   [/coffee|latte|kopi/i, "coffee"], [/fried chicken|chicken/i, "fried-chicken"],
@@ -60,7 +63,12 @@ const FOOD: Rule[] = [
   [/hawker/i, "hawker-centre"], [/steak|western/i, "western-food"],
 ];
 
+const RIDE: Rule[] = [
+  [/#carsharing/i, "carsharing"], [/#ridehailing/i, "ridesharing"],
+];
+
 const WEEKEND: Rule[] = [
+  [/firework/i, "fireworks"], [/chinese new year/i, "chinese-new-year"],
   [/hiking|hike|trail/i, "nature-walk"], [/beach/i, "beach"], [/museum/i, "museum"],
   [/art|gallery/i, "art-gallery"], [/kayak|water ?sport|surf/i, "water-sports"],
   [/kids|children|family|playground/i, "kids-activities"], [/cycling|bike/i, "cycling"],
@@ -72,6 +80,7 @@ const RULES: Record<DealCategory, Rule[]> = {
   supermarket: SUPERMARKET,
   food: FOOD,
   weekend: WEEKEND,
+  ride: RIDE,
 };
 
 /** Section-level photo used when nothing more specific matches. */
@@ -80,6 +89,7 @@ export const CATEGORY_DEFAULT: Record<DealCategory, string> = {
   supermarket: "supermarket",
   electronics: "consumer-electronics",
   weekend: "singapore",
+  ride: "taxi",
 };
 
 export const imageFor = (topic: string) => `/api/destination-image/${encodeURIComponent(topic)}`;

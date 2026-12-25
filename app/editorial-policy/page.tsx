@@ -32,6 +32,7 @@ export default function EditorialPolicy() {
           <h2>How we keep it accurate and current</h2>
           <ul>
             <li>Deal pages refresh every night; older deals drop off automatically.</li>
+            <li>Once a week, an automated search of Singapore deal sites and merchants adds stronger deals and picks the top 5 Hot Deals. Each one links to its page and is removed after its end date.</li>
             <li>COE, mall, hotel and event pages refresh weekly.</li>
             <li>Estimates are labelled as estimates — for example typical hotel rates, shop-category breakdowns and ride fares.</li>
             <li>We never show made-up or sample deals. If a section has no current deals, we say so.</li>

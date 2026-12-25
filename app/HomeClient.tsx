@@ -22,9 +22,9 @@ function SectionHeader({ title, emoji, href }: { title: string; emoji: string; h
   );
 }
 
-export interface HomePreviews { food: Deal[]; supermarket: Deal[]; electronics: Deal[]; airline: AirlineDeal[] }
+export interface HomePreviews { food: Deal[]; supermarket: Deal[]; electronics: Deal[]; rides: Deal[]; airline: AirlineDeal[] }
 
-export default function HomePage({ lifestyle, previews }: { lifestyle?: React.ReactNode; previews?: HomePreviews }) {
+export default function HomePage({ hotDeals, lifestyle, previews }: { hotDeals?: React.ReactNode; lifestyle?: React.ReactNode; previews?: HomePreviews }) {
   const [foodDeals, setFoodDeals]               = useState<Deal[]>(previews?.food ?? []);
   const [supermarketDeals, setSupermarketDeals] = useState<Deal[]>(previews?.supermarket ?? []);
   const [electronicsDeals, setElectronicsDeals] = useState<Deal[]>(previews?.electronics ?? []);
@@ -65,6 +65,9 @@ export default function HomePage({ lifestyle, previews }: { lifestyle?: React.Re
             Food, supermarket, electronics &amp; airline deals in Singapore, plus guides to
             malls, hotels, getting around, driving and weekend plans — so you never miss a bargain.
           </p>
+
+          {/* This week's top 5 (server-rendered, chosen by the weekly job) */}
+          {hotDeals}
 
           {/* Category nav cards */}
           <div className="home-cat-grid">
@@ -198,8 +201,20 @@ export default function HomePage({ lifestyle, previews }: { lifestyle?: React.Re
         </div>
       </section>
 
+      {/* Ride-hailing & car sharing section (weekly deals only) */}
+      {!!previews?.rides.length && (
+        <section className="home-section home-section-alt">
+          <div className="home-section-inner">
+            <SectionHeader title="Ride & Car Sharing Deals" emoji="🚕" href="/ride-deals" />
+            <div className="deals-grid home-preview-grid">
+              {previews.rides.map(deal => <DealCard key={deal.id} deal={deal} category="ride" />)}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Airline Deals section */}
-      <section className="home-section home-section-alt">
+      <section className="home-section">
         <div className="home-section-inner">
           <SectionHeader title="Airline Deals from Singapore" emoji="✈️" href="/airline-deals" />
           {loadingStates.airline ? (

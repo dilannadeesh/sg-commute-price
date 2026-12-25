@@ -16,7 +16,8 @@ export default function NavBar() {
         <Link href="/food-deals"         className={"cpc-nav-tab" + (pathname.startsWith("/food-deals")       ? " is-active" : "")}>Food Deals</Link>
         <Link href="/supermarket-deals"  className={"cpc-nav-tab" + (pathname.startsWith("/supermarket-deals")? " is-active" : "")}>Supermarket</Link>
         <Link href="/electronics-deals"  className={"cpc-nav-tab" + (pathname.startsWith("/electronics-deals")? " is-active" : "")}>Electronics</Link>
-        <Link href="/airline-deals"      className={"cpc-nav-tab" + (pathname.startsWith("/airline-deals")    ? " is-active" : "")}>Airline Deals</Link>
+        <Link href="/airline-deals"      className={"cpc-nav-tab" + (pathname.startsWith("/airline-deals")    ? " is-active" : "")}>Airlines</Link>
+        <Link href="/ride-deals"         className={"cpc-nav-tab" + (pathname.startsWith("/ride-deals")       ? " is-active" : "")}>Rides</Link>
         <Link href="/travel"             className={"cpc-nav-tab" + (pathname.startsWith("/travel")           ? " is-active" : "")}>Travel</Link>
         <Link href="/new-driver"         className={"cpc-nav-tab" + (pathname.startsWith("/new-driver")       ? " is-active" : "")}>New Driver</Link>
         <Link href="/malls"              className={"cpc-nav-tab" + (pathname.startsWith("/malls")            ? " is-active" : "")}>Malls</Link>

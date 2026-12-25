@@ -8,6 +8,7 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
       ["/supermarket-deals", "Supermarket promotions"],
       ["/electronics-deals", "Electronics sales"],
       ["/airline-deals", "Cheap flights from Singapore"],
+      ["/ride-deals", "Ride & car sharing promo codes"],
       ["/weekend", "Things to do this weekend"],
     ],
   },

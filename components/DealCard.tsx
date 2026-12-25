@@ -67,6 +67,8 @@ const TAG_EMOJI: Record<string, string> = {
   "#grocery": "🛒", "#ntuc": "🛒", "#fairprice": "🛒", "#coldstorage": "🧊",
   "#giant": "🏪", "#shengsiong": "🏪", "#donki": "🇯🇵", "#guardian": "💊",
   "#meat": "🥩", "#dairy": "🥛", "#frozen": "🧊",
+  // Rides
+  "#ridehailing": "🚕", "#carsharing": "🚗",
   // Electronics
   "#tech": "💻", "#laptop": "💻", "#phone": "📱", "#iphone": "📱",
   "#samsung": "📱", "#apple": "🍎", "#sony": "🎧", "#tv": "📺",
@@ -119,6 +121,16 @@ function timeAgo(dateStr: string): string {
   if (hours < 24) return `${hours}h ago`;
   if (days === 1) return "Yesterday";
   return `${days}d ago`;
+}
+
+const shortDate = (iso: string) =>
+  new Date(`${iso}T00:00:00+08:00`).toLocaleDateString("en-SG", { day: "numeric", month: "short", timeZone: "Asia/Singapore" });
+
+/** "31 Dec", "From 3 Jan" or "Ends 30 Dec": when a weekly deal can be used. */
+export function validityLabel(w: NonNullable<Deal["weekly"]>): string {
+  if (w.validFrom && w.validFrom === w.validUntil) return shortDate(w.validFrom);
+  if (w.validFrom && new Date(`${w.validFrom}T00:00:00+08:00`).getTime() > Date.now()) return `From ${shortDate(w.validFrom)}`;
+  return w.validUntil ? `Ends ${shortDate(w.validUntil)}` : "While stocks last";
 }
 
 interface Props { deal: Deal; category?: DealCategory }
@@ -184,10 +196,26 @@ export default function DealCard({ deal, category }: Props) {
             />
           </>
         )}
+        {deal.weekly?.badge && <span className="deal-badge">{deal.weekly.badge}</span>}
       </div>
 
       <div className="deal-card-body">
-        <p className="deal-card-text">{deal.excerpt}</p>
+        {deal.weekly ? (
+          <>
+            <span className="deal-card-merchant">{deal.weekly.merchant}</span>
+            <p className="deal-card-title">{deal.weekly.title}</p>
+            <p className="deal-card-text">{deal.weekly.summary}</p>
+          </>
+        ) : (
+          <p className="deal-card-text">{deal.excerpt}</p>
+        )}
+
+        {deal.weekly && (deal.weekly.code || deal.weekly.requires) && (
+          <p className="deal-card-facts">
+            {deal.weekly.code && <span>Code <strong>{deal.weekly.code}</strong></span>}
+            {deal.weekly.requires && <span>For: {deal.weekly.requires}</span>}
+          </p>
+        )}
 
         {displayTags.length > 0 && (
           <div className="deal-card-tags">
@@ -198,7 +226,7 @@ export default function DealCard({ deal, category }: Props) {
         )}
 
         <div className="deal-card-footer">
-          <span className="deal-card-time" suppressHydrationWarning>{timeAgo(deal.date)}</span>
+          <span className="deal-card-time" suppressHydrationWarning>{deal.weekly ? validityLabel(deal.weekly) : timeAgo(deal.date)}</span>
           <span className="deal-card-cta">More info →</span>
         </div>
       </div>

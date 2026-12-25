@@ -14,7 +14,7 @@ const collectionJsonLd = {
   "@type": "CollectionPage",
   name: "Singapore Weekend Activities & Events",
   description:
-    "Daily aggregation of Singapore weekend activities, events and deals sourced from @sgweekend on Telegram.",
+    "Daily aggregation of Singapore weekend activities, events and deals from Singapore event guides and public channels.",
   url: `${SITE_URL}/weekend`,
   inLanguage: "en-SG",
   about: { "@type": "Thing", name: "Singapore Weekend Activities" },

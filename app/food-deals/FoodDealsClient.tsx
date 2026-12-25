@@ -6,7 +6,7 @@ import DealCard from "@/components/DealCard";
 import type { DealsPayload } from "@/lib/dealsData";
 import type { Deal } from "@/lib/types";
 
-const POPULAR_TAGS = ["#burger", "#pizza", "#ramen", "#japanese", "#coffee", "#bubbletea", "#delivery", "#1for1", "#breakfast", "#lunch", "#dinner", "#dessert"];
+const POPULAR_TAGS = ["#restaurant", "#buffet", "#burger", "#pizza", "#ramen", "#japanese", "#coffee", "#bubbletea", "#delivery", "#1for1", "#breakfast", "#lunch", "#dinner", "#dessert"];
 
 export default function FoodDealsPage({ initial }: { initial?: DealsPayload<Deal> }) {
   const [deals, setDeals]       = useState<Deal[]>(initial?.deals ?? []);
@@ -59,13 +59,13 @@ export default function FoodDealsPage({ initial }: { initial?: DealsPayload<Deal
 
       <div className="deals-page">
         <header className="deals-hero">
-          <div className="cpc-hero-eyebrow">Updated daily · sourced from @sgfooddeals</div>
+          <div className="cpc-hero-eyebrow">Updated daily · @sgfooddeals plus our weekly deal hunt</div>
           <h1 className="cpc-hero-title" style={{ fontSize: 32 }}>
             Singapore Food Deals Today
           </h1>
           <p className="cpc-hero-sub" style={{ maxWidth: 540, margin: "8px auto 0" }}>
-            The freshest Singapore restaurant promos, 1-for-1 offers and promo codes —
-            only posts tagged <strong>#deals</strong> with a direct link, refreshed every night.
+            The freshest Singapore restaurant promos, 1-for-1 offers and promo codes,
+            each with a direct link. Refreshed every night, with stronger finds added weekly.
           </p>
 
           {/* Search */}

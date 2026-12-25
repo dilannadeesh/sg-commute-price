@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import HomeClient from "./HomeClient";
 import HomeSections from "@/components/lifestyle/HomeSections";
+import HotDeals from "@/components/HotDeals";
+import type { Deal } from "@/lib/types";
 import SeoBlock from "@/components/seo/SeoBlock";
 import { pageMeta, SITE_URL } from "@/lib/seo";
-import { getFoodDeals, getSupermarketDeals, getElectronicsDeals, getAirlineDeals } from "@/lib/dealsData";
+import { getFoodDeals, getSupermarketDeals, getElectronicsDeals, getAirlineDeals, getRideDeals } from "@/lib/dealsData";
+import { getHotDeals, weeklyUpdatedAt } from "@/lib/weeklyDeals";
 
 // Deal previews refresh nightly; malls / hotels / automobile sections weekly (cron + cache tags).
-export const revalidate = 86400;
+// The page itself re-renders hourly so an ended Hot Deal is swapped for a reserve.
+export const revalidate = 3600;
 
 export const metadata: Metadata = pageMeta({
   path: "/",
@@ -46,16 +50,21 @@ export default async function HomePage() {
   const [food, supermarket, electronics, airline] = await Promise.all([
     getFoodDeals(), getSupermarketDeals(), getElectronicsDeals(), getAirlineDeals(),
   ]);
+  const hot = getHotDeals();
+  // A deal already shown under Hot Deals is not repeated in its category preview.
+  const hotIds = new Set(hot.map(d => d.id));
+  const preview = (deals: Deal[]) => deals.filter(d => !hotIds.has(d.id)).slice(0, 3);
   const previews = {
-    food: food.deals.slice(0, 3),
-    supermarket: supermarket.deals.filter(d => isRecent(d.date)).slice(0, 3),
-    electronics: electronics.deals.slice(0, 3),
+    food: preview(food.deals),
+    supermarket: preview(supermarket.deals.filter(d => isRecent(d.date))),
+    electronics: preview(electronics.deals),
+    rides: preview(getRideDeals().deals),
     airline: airline.deals.slice(0, 3),
   };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }} />
-      <HomeClient lifestyle={<HomeSections />} previews={previews} />
+      <HomeClient hotDeals={<HotDeals deals={hot} updatedAt={weeklyUpdatedAt} />} lifestyle={<HomeSections />} previews={previews} />
       <SeoBlock page="home" />
     </>
   );

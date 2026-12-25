@@ -2,7 +2,7 @@
 // related internal links and FAQs. The same FAQ text feeds both the visible FAQ section
 // and the FAQPage structured data, so they always match (a Google requirement).
 
-export type SeoPageKey = "home" | "food" | "supermarket" | "electronics" | "airline" | "weekend" | "commute" | "travel" | "newdriver" | "blackfriday" | "twelvetwelve";
+export type SeoPageKey = "home" | "food" | "supermarket" | "electronics" | "airline" | "weekend" | "rides" | "commute" | "travel" | "newdriver" | "blackfriday" | "twelvetwelve";
 
 export interface SeoContent {
   heading: string;
@@ -25,13 +25,14 @@ export const SEO_CONTENT: Record<SeoPageKey, SeoContent> = {
       { href: "/malls", label: "Shopping malls by region" },
       { href: "/hotels", label: "Hotels by price" },
       { href: "/coe", label: "Latest COE prices" },
+      { href: "/ride-deals", label: "Ride promo codes" },
       { href: "/commute", label: "Compare ride prices" },
       { href: "/travel", label: "Singapore journey planner" },
       { href: "/new-driver/btt-mock-test", label: "Free BTT mock exam" },
     ],
     faqs: [
       { q: "What is SGliving?", a: "SGliving is a free Singapore guide that collects daily food deals, supermarket promotions, electronics sales and cheap flights from Changi, alongside guides to shopping malls, hotels, COE results and a ride-price comparison for Grab, Gojek, TADA and public transport." },
-      { q: "How often are the deals updated?", a: "Deal pages refresh automatically every night. Mall, hotel and automobile pages refresh weekly, and COE results are pulled from LTA's open data after each bidding exercise." },
+      { q: "How often are the deals updated?", a: "Deal pages refresh automatically every night, and a deeper hunt for strong deals runs every week, which is also when the top 5 Hot Deals change. Mall, hotel and automobile pages refresh weekly, and COE results are pulled from LTA's open data after each bidding exercise." },
       { q: "Where can I find the best deals in Singapore today?", a: "Start with the Food Deals page for restaurant promotions and 1-for-1s, Supermarket Deals for grocery promotions, Electronics Deals for gadget sales and Airline Deals for flight promotions from Changi. Each deal links to the original promotion so you can check the latest terms." },
       { q: "How much does a Grab ride cost in Singapore?", a: "SGliving's fare checker estimates Grab at about S$3.40 flag-down plus around S$0.85 per km and S$0.22 per minute, before surge. Peak-hour surge can add 30–50%. Use the Commute page to compare Grab with Gojek, TADA and MRT/bus for your exact route." },
     ],
@@ -57,7 +58,7 @@ export const SEO_CONTENT: Record<SeoPageKey, SeoContent> = {
       { href: "/malls", label: "Malls and their food halls" },
     ],
     faqs: [
-      { q: "Where do these Singapore food deals come from?", a: "Deals are collected from public Singapore food-deal channels, including @sgfooddeals on Telegram, and refreshed every night. Each card links to the original post so you can check the full terms." },
+      { q: "Where do these Singapore food deals come from?", a: "Deals are collected from public Singapore food-deal channels, including @sgfooddeals on Telegram, every night, plus a weekly search of Singapore deal sites and merchants. Each card links to its source so you can check the full terms." },
       { q: "Are the promotions still valid?", a: "We show recent posts, newest first, and older promotions drop off automatically. Food deals can end early or vary by outlet, so always confirm with the restaurant or app before you go." },
       { q: "Do I need an account to use SGliving?", a: "No. SGliving is free with no sign-up — search, filter and tap through to the original promotion." },
     ],
@@ -143,6 +144,33 @@ export const SEO_CONTENT: Record<SeoPageKey, SeoContent> = {
     ],
   },
 
+  rides: {
+    heading: "Saving on rides and car sharing in Singapore",
+    intro: [
+      "Ride-hailing codes in Singapore come and go quickly, and most have a catch: a certain bank card, a minimum fare, or a limited number of uses. This page lists codes for Grab, TADA, Gojek and Zig next to car sharing offers from services such as GetGo and Tribecar, with the conditions spelled out.",
+      "The list is checked every week, and a code leaves the page once its end date passes. Popular codes can still run out early, so check that the discount shows in the app before you confirm the booking.",
+    ],
+    tips: {
+      title: "Tips for cheaper rides",
+      items: [
+        "Compare apps first: a lower base fare can beat a $3 code on a more expensive app.",
+        "Card codes only work when that card is the payment method for the ride.",
+        "For errands with several stops, car sharing by the hour can cost less than several separate rides.",
+      ],
+    },
+    related: [
+      { href: "/commute", label: "Compare ride prices" },
+      { href: "/travel", label: "Singapore journey planner" },
+      { href: "/travel/what-is-getgo", label: "What is GetGo?" },
+      { href: "/guides/grab-vs-gojek-vs-tada", label: "Grab vs Gojek vs TADA" },
+    ],
+    faqs: [
+      { q: "How often are these ride promo codes updated?", a: "Every week. Each code is checked against a public source, listed with its end date, and removed from the page once that date passes." },
+      { q: "Why does a promo code not work for me?", a: "Most codes need a specific bank card, a minimum fare or a new account, and many have a limited number of redemptions. Check the conditions on the card, then the terms in the app." },
+      { q: "Is car sharing cheaper than Grab in Singapore?", a: "It depends on the trip. A short one-way trip is often cheaper by ride-hailing or MRT, while a few hours of errands can be cheaper with car sharing. The Commute page compares both for your route." },
+    ],
+  },
+
   weekend: {
     heading: "Planning your weekend in Singapore",
     intro: [
@@ -155,7 +183,7 @@ export const SEO_CONTENT: Record<SeoPageKey, SeoContent> = {
       { href: "/automobile", label: "Car shows and events" },
     ],
     faqs: [
-      { q: "Where do the weekend listings come from?", a: "Listings come from public Singapore weekend-activity channels, including @sgweekend on Telegram. Only posts with booking or information links are shown." },
+      { q: "Where do the weekend listings come from?", a: "Listings come from a weekly search of Singapore event guides and official event pages, plus public weekend-activity channels. Only listings with an information link are shown." },
       { q: "How often are weekend activities updated?", a: "Every night, covering roughly the past two months of posts so you can plan ahead." },
       { q: "What kinds of activities are listed?", a: "Outdoor and nature activities, beach days, family events, museum and arts programmes, sports sessions and promotions on weekend attractions across Singapore." },
     ],

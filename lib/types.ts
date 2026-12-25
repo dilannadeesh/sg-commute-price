@@ -109,6 +109,18 @@ export interface Deal {
   telegramUrl: string;
   moreInfoUrl: string;
   imageUrl?: string;
+  /** Extra facts on deals posted by the weekly deal hunt (data/weekly-deals.json). */
+  weekly?: {
+    id: string;
+    merchant: string;
+    title: string;
+    summary: string;
+    badge?: string;
+    code?: string;
+    requires?: string;
+    validFrom?: string;
+    validUntil?: string;
+  };
 }
 
 // ── Transport types ───────────────────────────────────────────────────────────
